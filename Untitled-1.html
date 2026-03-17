@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #e0f2fe; /* Azul muy clarito */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #0c4a6e;
+        }
+
+        .book-container {
+            width: 100%;
+            max-width: 400px; /* Tamaño ideal para celular */
+            height: 650px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px 20px 80px 20px; /* Espacio extra abajo para los botones */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .page.previous {
+            transform: translateX(-100%);
+        }
+
+        /* --- Estilos Portada --- */
+        .cover {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .cover-photo {
+            width: 80%;
+            height: 250px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 4px solid white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .cover-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.1;
+        }
+
+        /* --- Estilos de las páginas de contenido --- */
+        .photo-container {
+            width: 100%;
+            height: 45%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Animación del Tiburón Ballena */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        .animated-img {
+            animation: float 4s ease-in-out infinite;
+            /* Hacemos que la imagen contenga su propio fondo para que no se corte al flotar */
+            object-fit: contain !important; 
+            padding: 10px;
+        }
+
+        .text-container {
+            flex-grow: 1;
+            text-align: center;
+            padding: 5px;
+            font-size: 1rem;
+            line-height: 1.5;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text-container h3 {
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #0284c7;
+        }
+
+        /* Estilos específicos para el poema */
+        .poem {
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #0c4a6e;
+        }
+        
+        .poem p {
+            margin-bottom: 15px;
+        }
+
+        /* Botones */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            left: 0;
+        }
+
+        button {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0369a1;
+        }
+
+        .btn-start {
+            background-color: white;
+            color: #0284c7;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            position: relative;
+            bottom: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        
+        <div class="page cover active" id="page-0">
+            <div class="cover-photo">
+                <img src="IMG_4950.jpeg" alt="Nosotros">
+            </div>
+            <h1>Para el amor<br>de mi vida</h1>
+            <button class="btn-start" onclick="nextPage()">Haz click aquí...</button>
+        </div>
+
+        <div class="page" id="page-1">
+            <div class="photo-container" style="background-color: transparent; box-shadow: none;">
+                <img src="tiburon ballena.jpg" alt="Tiburón Ballena" class="animated-img">
+            </div>
+            <div class="text-container">
+                <h3>Te recuerdo en...</h3>
+                <p>un tiburón ballena, porque me dijiste que te gustan</p>
+            </div>
+            <div class="controls">
+                <button onclick="prevPage()">Anterior</button>
+                <button onclick="nextPage()">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-2">
+            <div class="photo-container">
+                <img src="pompompurin-cute-dog-wallpaper-scaled.jpg" alt="Pompompurin">
+            </div>
+            <div class="text-container">
+                <h3>El mono amarillo</h3>
+                <p>Cada vez que veo al mono amarillo (Pompompurin) me dan ganas de saber todo sobre él y descubrir por qué te gusta tanto</p>
+            </div>
+            <div class="controls">
+                <button onclick="prevPage()">Anterior</button>
+                <button onclick="nextPage()">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-3">
+            <div class="photo-container">
+                <img src="IMG_4948.jpeg" alt="Pulsera" style="object-fit: contain; object-position: bottom;">
+            </div>
+            <div class="text-container">
+                <h3>Mi amor hermoso</h3>
+                <p>Veo la pulsera y nuestra foto de fondo, y me doy cuenta de lo afortunado que soy al tenerte en mi vida</p>
+            </div>
+            <div class="controls">
+                <button onclick="prevPage()">Anterior</button>
+                <button onclick="nextPage()">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-4">
+            <div class="photo-container">
+                <img src="IMG_4004.jpeg" alt="Arcoíris" style="object-fit: contain; object-position: bottom;">
+            </div>
+            <div class="text-container">
+                <h3>Esta foto es como veo tu alma</h3>
+                <p>Esta foto me trae paz y a la vez felicidad; te veo en un arcoíris y en los atardeceres más lindos que alguna vez vi</p>
+            </div>
+            <div class="controls">
+                <button onclick="prevPage()">Anterior</button>
+                <button onclick="nextPage()">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-5">
+            <div class="text-container poem">
+                <p>
+                    Eres la paz de las ballenas en su nado profundo,<br>
+                    la gracia del coral, el misterio del mar,<br>
+                    el reflejo de todo lo bueno que hay en este mundo,<br>
+                    el paisaje perfecto donde quiero habitar.
+                </p>
+                <p>
+                    Veo lo divino en el vuelo de un ave al pasar,<br>
+                    y en el brillo constante que emana tu ser,<br>
+                    quien tiene el cielo en su forma de amar<br>
+                    no necesita más que verte para volver a creer.
+                </p>
+                <p>
+                    El universo entero movió sus estrellas,<br>
+                    conspiró en silencio, trazó una señal,<br>
+                    juntó las corrientes y las luces más bellas<br>
+                    para traerte a mi lado.
+                </p>
+                <p>
+                    Gracias por ser mi refugio, por ser la prueba viva de que el bien es real;<br>
+                    le agradezco a la vida, a su astronomía, al mar y al universo por traerte a mi vida.<br>
+                    <strong>Eres un regalo de luz.</strong>
+                </p>
+            </div>
+            <div class="controls">
+                <button onclick="prevPage()">Anterior</button>
+                <button onclick="location.reload()">Volver a leer</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 5;
+
+        function updatePages() {
+            for (let i = 0; i <= totalPages; i++) {
+                const page = document.getElementById('page-' + i);
+                if (i === currentPage) {
+                    page.className = 'page active';
+                } else if (i < currentPage) {
+                    page.className = 'page previous';
+                } else {
+                    page.className = 'page';
+                }
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePages();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        }
+    </script>
+</body>
+</html>
